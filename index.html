@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="State Check" />
+  <title>State Check</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Readiness Console</p>
+        <h1>State Check</h1>
+      </div>
+      <button id="todayOnlyToggle" class="ghost-btn" type="button" aria-pressed="false">
+        Today Only
+      </button>
+    </header>
+
+    <section class="summary-panel panel">
+      <div class="panel-head">
+        <h2>Dashboard Summary</h2>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-label">Check-ins today</span>
+          <strong id="summaryCheckins">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Latest regulation</span>
+          <strong id="summaryRegulation">—</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Latest clarity</span>
+          <strong id="summaryClarity">—</strong>
+        </div>
+        <div class="summary-card summary-card-wide">
+          <span class="summary-label">Latest recommendation</span>
+          <strong id="summaryRecommendation">No check-ins yet</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="presets-panel panel">
+      <div class="panel-head">
+        <h2>Quick Presets</h2>
+      </div>
+      <div class="preset-row">
+        <button class="preset-btn" data-preset="postSwim" type="button">Post-swim</button>
+        <button class="preset-btn" data-preset="underFueled" type="button">Under-fueled</button>
+        <button class="preset-btn" data-preset="afterLabor" type="button">After labor</button>
+        <button class="preset-btn" data-preset="beforeConversation" type="button">Before conversation</button>
+      </div>
+    </section>
+
+    <main class="main-stack">
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2 id="formTitle">Add State Check</h2>
+          <div class="form-actions-top">
+            <button id="resetFormBtn" class="ghost-btn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <form id="stateForm">
+          <input type="hidden" id="entryId" />
+
+          <details open class="block">
+            <summary>1. Current Inputs</summary>
+            <div class="block-body">
+              <div class="field">
+                <label for="checkTime">Time</label>
+                <input id="checkTime" name="checkTime" type="datetime-local" required />
+              </div>
+
+              <div class="field">
+                <label for="eaten">Have I eaten?</label>
+                <select id="eaten" name="eaten" required>
+                  <option value="No">No</option>
+                  <option value="Lightly">Lightly</option>
+                  <option value="Adequately">Adequately</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="hydration">Hydration</label>
+                <select id="hydration" name="hydration" required>
+                  <option value="Low">Low</option>
+                  <option value="Okay">Okay</option>
+                  <option value="Good">Good</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="caffeine">Caffeine status</label>
+                <select id="caffeine" name="caffeine" required>
+                  <option value="None">None</option>
+                  <option value="Some">Some</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="exercised">Have I exercised?</label>
+                <select id="exercised" name="exercised" required>
+                  <option value="No">No</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="swum">Have I swum?</label>
+                <select id="swum" name="swum" required>
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="labor">Physical labor today</label>
+                <select id="labor" name="labor" required>
+                  <option value="None">None</option>
+                  <option value="Light">Light</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Heavy">Heavy</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="sleep">Sleep status</label>
+                <select id="sleep" name="sleep" required>
+                  <option value="Under-slept">Under-slept</option>
+                  <option value="Adequate">Adequate</option>
+                  <option value="Strong">Strong</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <details open class="block">
+            <summary>2. Live State</summary>
+            <div class="block-body">
+              <div class="slider-grid">
+                <div class="field slider-field">
+                  <label for="energy">Energy level <span id="energyValue">3</span></label>
+                  <input id="energy" name="energy" type="range" min="1" max="5" value="3" />
+                </div>
+
+                <div class="field slider-field">
+                  <label for="activation">Irritability / activation <span id="activationValue">3</span></label>
+                  <input id="activation" name="activation" type="range" min="1" max="5" value="3" />
+                </div>
+
+                <div class="field slider-field">
+                  <label for="regulation">Regulation level <span id="regulationValue">3</span></label>
+                  <input id="regulation" name="regulation" type="range" min="1" max="5" value="3" />
+                </div>
+
+                <div class="field slider-field">
+                  <label for="clarity">Clarity level <span id="clarityValue">3</span></label>
+                  <input id="clarity" name="clarity" type="range" min="1" max="5" value="3" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="socialCapacity">Social capacity right now</label>
+                <select id="socialCapacity" name="socialCapacity" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bodyNotes">Body notes</label>
+                <textarea
+                  id="bodyNotes"
+                  name="bodyNotes"
+                  rows="4"
+                  placeholder="hungry, under-fueled, knee irritated, post-swim regulation, calm, overstimulated..."
+                ></textarea>
+              </div>
+            </div>
+          </details>
+
+          <details open class="block">
+            <summary>3. Decision Filter</summary>
+            <div class="block-body">
+              <div class="checkbox-grid">
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Good for difficult conversation" /> Good for difficult conversation</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Light communication only" /> Light communication only</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Eat first" /> Eat first</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Hydrate first" /> Hydrate first</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Exercise first" /> Exercise first</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Rest / pause" /> Rest / pause</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Good for planning" /> Good for planning</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Good for errands" /> Good for errands</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Good for creative work" /> Good for creative work</label>
+                <label class="check-chip"><input type="checkbox" name="decisionFilter" value="Not fit for high-stakes decisions" /> Not fit for high-stakes decisions</label>
+              </div>
+            </div>
+          </details>
+
+          <details open class="block">
+            <summary>4. Smart Recommendation</summary>
+            <div class="block-body">
+              <div id="recommendationBox" class="recommendation-box status-caution">
+                <div class="recommendation-topline">Live Recommendation</div>
+                <div id="recommendationText" class="recommendation-text">
+                  Complete the check to generate a recommendation.
+                </div>
+                <div id="recommendationMeta" class="recommendation-meta"></div>
+              </div>
+            </div>
+          </details>
+
+          <div class="sticky-actions">
+            <button id="previewBtn" class="secondary-btn" type="button">Preview Recommendation</button>
+            <button id="saveBtn" class="primary-btn" type="submit">Save State Check</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <h2>Quick History</h2>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="filterDate">Date</label>
+            <input id="filterDate" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="filterRegulation">Regulation level</label>
+            <select id="filterRegulation">
+              <option value="">All</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterEnergy">Energy level</label>
+            <select id="filterEnergy">
+              <option value="">All</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filterRecommendation">Recommendation type</label>
+            <select id="filterRecommendation">
+              <option value="">All</option>
+              <option value="proceed">Proceed</option>
+              <option value="caution">Caution</option>
+              <option value="delay">Delay / Regulate</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button id="clearFiltersBtn" class="ghost-btn" type="button">Clear Filters</button>
+          </div>
+        </div>
+
+        <div class="history-actions">
+          <button id="exportBtn" class="secondary-btn" type="button">Export JSON</button>
+          <label class="import-btn">
+            Import JSON
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="empty-state">No state checks yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
